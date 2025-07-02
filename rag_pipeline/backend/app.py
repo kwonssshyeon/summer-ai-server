@@ -27,7 +27,7 @@ app = FastAPI(title="청년정책 챗봇 API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:1234", "https://main.d3045r3mqux2ky.amplifyapp.com/"],
+    allow_origins=["http://localhost:1234", "https://main.d3045r3mqux2ky.amplifyapp.com"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -595,6 +595,9 @@ def process_user_query(user_query: str) -> ChatResponse:
 
     # 후보 문서 결정 (MySQL or 전체 문서)
     filtered_docs = get_candidate_documents(user_query, strategy, profile, keywords, docs, vectorstore)
+
+    if not filtered_docs:
+        filtered_docs = docs
 
     # 질의 확장
     queries = multi_query.generate_queries(user_query) if strategy in ["general"] else [user_query]
