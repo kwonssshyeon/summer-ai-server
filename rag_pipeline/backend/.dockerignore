@@ -1,0 +1,17 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+.git
+.gitignore
+README.md
+.env
+.venv
+venv/
+node_modules/
+.DS_Store
+
+# JSON 파일은 제외하지 않음 (주석 처리 또는 삭제)
+# *.json
+# merged_youth_policies.json

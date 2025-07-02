@@ -1,0 +1,37 @@
+# fly.toml app configuration file
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+
+app = 'test2-wild-grass-3661'
+primary_region = 'sjc'
+
+[build]
+
+[env]
+  PORT = "8000"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+  grace_period = "180s"  # 3분으로 증가
+
+  [http_service.concurrency]
+    type = "connections"
+    hard_limit = 25
+    soft_limit = 20
+
+# 헬스체크 설정 대폭 완화
+[[http_service.checks]]
+  method = "GET"
+  path = "/health"
+  interval = "60s"      # 1분 간격
+  timeout = "15s"       # 15초 타임아웃
+  grace_period = "120s" # 2분 grace period
+
+[[vm]]
+  memory = '2gb'
+  cpu_kind = 'shared'
+  cpus = 1
